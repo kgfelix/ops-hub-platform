@@ -1,0 +1,22 @@
+[project]
+name = "auth-svc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Kleber Felix" }
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+auth-svc = "auth_svc:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+dependencies = ["common-lib"]
+
+[tool.uv.sources]
+common-lib = { path="../common-lib", editable=true }

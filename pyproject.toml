@@ -1,0 +1,19 @@
+[project]
+name = "ops-hub-platform"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "common-lib",
+]
+
+[tool.uv.workspace]
+members = [
+    "commonlib",
+    "cash-flow-svc",
+    "common-lib",
+    "system-settings-svc",
+    "auth-svc",
+]
+
+[tool.uv.sources]
+common-lib = { workspace = true }

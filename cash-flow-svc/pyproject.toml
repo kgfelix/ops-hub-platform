@@ -1,0 +1,28 @@
+[project]
+name = "cash-flow-svc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Kleber Felix" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "company>=0.0.4",
+    "grpcio>=1.80.1",
+    "grpcio-tools>=1.80.1",
+    "sqlalchemy>=2.0.57",
+]
+
+[project.scripts]
+cash-flow-svc = "cash_flow_svc:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+dependencies = ["common-lib"]
+
+[tool.uv.sources]
+common-lib = { path="../common-lib", editable=true }
+
