@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package cashflow;
+
+service CategoryService {
+  rpc CreateCategory (CreateCategoryRequest) returns (CreateCategoryResponse) {}
+}
+
+message CreateCategoryRequest {
+  string name = 1;
+  bool is_default = 2;
+  int32 company = 3;
+}
+
+message CreateCategoryResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  int32 id = 3;
+}

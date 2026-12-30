@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+import "google/type/date.proto";
+
+package cashflow;
+
+service TransactionService {
+  rpc CreateTransaction (CreateTransactionRequest) returns (CreateTransactionResponse) {}
+}
+
+message CreateTransactionRequest {
+  int32 transaction_type = 1;
+  string transaction_descript = 2;
+  double amount = 3;
+  google.type.Date transaction_date = 4;
+  int32 account = 5;
+  int32 category = 6;
+  bool is_paid = 7;
+  int32 bcompany = 8;
+  bool is_recurring = 9;
+  int32 recurrence_in_days = 10;
+  string comments = 11;
+}
+
+message CreateTransactionResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  int32 id = 3;
+}
